@@ -22,8 +22,8 @@ This RobôCIn's repositiory contains classes and methods that can be used by **[
 ### Before start our architecture, can be useful review some topics
 If you're up to date, it's okay to move on 😉
 
- - Commit patterns;
- - Coding standards;
+ - [[Commit patterns]];
+ - [[Coding standards]];
  - [[Developing with C++]];
  - [[Qt]];
 
