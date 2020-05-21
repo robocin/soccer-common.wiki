@@ -24,7 +24,7 @@ If you're up to date, it's okay to move on 😉
 
  - Commit patterns;
  - Coding standards;
- - Developing with C++;
+ - [[Developing with C++]];
  - [[Qt]];
 
 ## Overview
