@@ -25,11 +25,12 @@ Basically, it means that most of the time, you will be able to use only your kno
 
 In other words, and with a great abstraction, what has changed from C to C++?
 #### Now, we are allowed to *put methods inside structs*, in addition to the variables previously accepted in C:
+- But, from now on, we will call structs as classes. **class** is a keyword that does not exist in C, just in C++;
 - And since we can have methods inside a class, it's possible to set the visibility of those methods (and variables) in three different ways:
 	- **public**: Any class can refer to the field or call the method;
 	- **private**: Only the current class will have access to the field or method;
 	- **protected**: Only the current class and subclasses of this class will have access to the field or method;
-- The only difference between a class and a struct in C++ is that structs have default public members and bases and classes have default private members and bases:
+- The only difference between a 'class' and a 'struct' in C++ is that structs have default **public** members and bases and classes have default **private** members and bases;
 ```cpp
 /*
 In C++, all struct/union/enum/class declarations
@@ -57,6 +58,8 @@ class Point {
 
 // are exactly the same
 ```
+- Since the both keywords means the same, can be useful
+use structs as plain-old-data structures without any class-like features, and using classes as aggregate data structures with private data and member functions;
 - *You can read more about this discussion [here](https://arduino.stackexchange.com/questions/658/what-overheads-and-other-considerations-are-there-when-using-a-struct-vs-a-class) and [here](https://stackoverflow.com/questions/612328/difference-between-struct-and-typedef-struct-in-c/612476#612476);*
 ```cpp
 // And since we're in C++, is possible to add methods like:
@@ -206,7 +209,65 @@ ref = &value2; // error: invalid conversion from ‘int*’ to ‘int’
 int *ptr; // ok
 int &ref; // error: ‘ref’ declared as reference but not initialized
 ```
-- *You can read more about references [here](https://www.learncpp.com/cpp-tutorial/611-references/);*
+-
+	- References make more sense when used in functions:
+```cpp
+void sumToPointer(int *lhs, int rhs) {
+  *lhs += rhs;
+}
+
+void sumToReference(int &lhs, int rhs) {
+  lhs += rhs;
+}
+
+// the two functions above does the same thing.
+
+int main() {
+  int a = 10, b = 20;
+  
+  sumToPointer(nullptr, b);   // runtime error
+  sumToReference(nullptr, b); // compilation error
+  // ...
+  sumToPointer(a, b);  // error: invalid conversion from ‘int’ to ‘int*’
+  sumToReference(a, b); // ok, 'a' will store 'a + b'
+  //...
+  sumToPointer(&a, b);   // ok, 'a' will store 'a + b'
+  sumToReference(&a, b); // error: cannot bind rvalue ‘(int)(& x)’ to ‘int&’
+  return 0;
+}
+```
+- Use references when you can, and pointers when you have to. Pointers make things harder to follow/read, less safe and far more dangerous manipulations than any other constructs;
+- **Pass by Value x Pass by Reference**:
+	-   **Pass by Value:**
+	    -   The local parameters are copies of the original arguments passed in;
+	    -   Changes made in the function to these variables do not affect originals;
+	-   **Pass by Reference**
+	    -   The local parameters are references to the storage locations of the original arguments passed in;
+	    -   Changes to these variables in the function  **will**  affect the originals;
+	    -   No copy is made, so *overhead of copying (time, storage) is saved*;
+	- It means that:
+		- There are situations where you don't modify the input, but you still need an internal copy of the input, and then you may as well take the arguments by value;
+		- If you pass large objects as function parameters by value, there could be a very real performance drop that is solved by passing them as references. Also, you can modify the objects inside functions if you pass them by reference instead of by value;
+```cpp
+// Remember that:
+
+void byValue(HeavyStructure a, HeavyStructure b) {
+	// ...
+}
+
+void byReference(HeavyStructure &a, HeavyStructure &b) {
+	// ...
+}
+
+// If you execute the first one a lot of times, you probably will
+// lost performance in your program.
+// (but if you're sure, no problem, can be necessary ;) )
+```
+- **Pass By Const Reference**:
+	- `const` tells the compiler that a variable or method is immutable. This helps the compiler optimize the code and helps the developer know if a function side effects. Also, using `const &` prevents the compiler from copying data unnecessarily, and it's possible to use with temporary variables;
+	- See more [here](https://www.learncpp.com/cpp-tutorial/6-11a-references-and-const/);
+
+- *You can read more about references [here](https://www.learncpp.com/cpp-tutorial/611-references/) and about when to use [here](https://stackoverflow.com/questions/7058339/when-to-use-references-vs-pointers);*
 
 #### The way that you allocate a new pointer:
 - `new` and `delete` came to solve some small problems, for example:
@@ -229,6 +290,8 @@ int main() {
 - `friend`, `typeid`, `final`, `override`, ...;
 - You can check them all [here](https://en.cppreference.com/w/cpp/keyword);
 
+#### Iterators:
+
 #### And a loooooot of others differences;
 - [lambda](https://en.cppreference.com/w/cpp/language/lambda), [exception handling](https://en.wikipedia.org/wiki/Exception_handling), ...
 - C++ is a very broad language, with numerous libraries and features. As was said at the beginning, we are focusing on what is essential, but it is worth looking for more tools;
@@ -240,5 +303,8 @@ int main() {
 
 ### Parallelism
 - Explained on the page about [[Qt]];
+
+
+### Templates
 
 > Written with [StackEdit](https://stackedit.io/).
