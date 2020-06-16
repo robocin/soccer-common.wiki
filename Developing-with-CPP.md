@@ -306,5 +306,43 @@ int main() {
 
 
 ### Templates
+Classes or functions written using templates are a generic model with its defined methods and constructors where for each instance in the code based on pattern matching with this model the compiler at compile time creates a
+version of the ported code for that instance.
+- Typename: generic type that will be formed by the compiler according to the pattern matching of each instance, assuming the type passed in the instantiation. If the type passed is not defined for any operator in a method / function when calling it, we will have a runtime error in that line.
+- class: When using this keyword in this context we are only restricting that the generic type received will be a class, but we do not say anything about its form, the idea is to make the base code less abstract.
 
+```cpp
+template <typename T> T myMax(T x, T y) 
+   return (x > y)? x: y; 
+
+Typedef struct Point{
+   int x;
+   int y;
+};
+
+int main() 
+{ 
+  cout << myMax<int>(3, 7) << endl;  // Instance where myMax operating with int 
+  //internally the compiler formats the function called in:
+  //int myMax(int x, int y) 
+  //   return (x > y)? x: y;
+
+  cout << myMax<double>(3.0, 7.0) << endl; // Instance where myMax operating with double
+  cout << myMax<char>('g', 'e') << endl;   // Instance where myMax operating with char
+
+  Point p1 = {1,1};
+  Point p2 = {1,99};
+  cout << myMax<Coord>(p1, p2) << endl;   // Instance where myMax operating with type Point
+  //internally the compiler formats the function called in:
+  //Point myMax(Point x, Point y) 
+  //   return (x > y)? x: y;
+  // If the Point type has the '>' operation defined, the function will work normally, but we have not defined this how 
+  // this operator should behave in our struct, RUNTIME ERROR!!!
+
+  return 0; 
+}
+```
+- The use of templates combined with classes and the use of typename allows a new level of minimization of repeated code, facilitating changes, corrections and contributing to the coherence of more complex projects.
+
+### Singleton
 > Written with [StackEdit](https://stackedit.io/).
