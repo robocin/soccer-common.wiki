@@ -312,10 +312,9 @@ version of the ported code for that instance.
 - class: When using this keyword in this context we are only restricting that the generic type received will be a class, but we do not say anything about its form, the idea is to make the base code less abstract.
 
 ```cpp
-template <typename T> T myMax(T x, T y) 
-   return (x > y)? x: y; 
+template <typename T> T myMax(T x, T y){return (x > y)? x: y;}
 
-Typedef struct Point{
+typedef struct Point{
    int x;
    int y;
 };
@@ -332,17 +331,18 @@ int main()
 
   Point p1 = {1,1};
   Point p2 = {1,99};
-  cout << myMax<Coord>(p1, p2) << endl;   // Instance where myMax operating with type Point
+  cout << myMax<Coord>(p1, p2).x << endl;   // Instance where myMax operating with type Point
   //internally the compiler formats the function called in:
   //Point myMax(Point x, Point y) 
   //   return (x > y)? x: y;
   // If the Point type has the '>' operation defined, the function will work normally, but we have not defined this how 
-  // this operator should behave in our struct, RUNTIME ERROR!!!
+  // this operator should behave in our struct, COMPILER ERROR!!!
 
   return 0; 
 }
 ```
 - The use of templates combined with classes and the use of typename allows a new level of minimization of repeated code, facilitating changes, corrections and contributing to the coherence of more complex projects.
 
+*You can read more about Templates [here](http://www.cplusplus.com/doc/oldtutorial/templates/) and [here](https://www.programiz.com/cpp-programming/templates);*
 ### Singleton
 > Written with [StackEdit](https://stackedit.io/).
